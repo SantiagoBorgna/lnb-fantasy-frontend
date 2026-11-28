@@ -7,7 +7,8 @@ import { Loader2 } from 'lucide-react'
 
 // api: el del Relámpago de la liga (por defecto) o el de la Selección
 // conSponsors: muestra los sponsors en el ranking y en Mi Equipo (por ahora solo en el Relámpago Selección)
-// conPremio: textos de premio (el Relámpago Selección por ahora no tiene)
+// conPremio: textos genéricos de premio del Relámpago de la liga. El de la Selección muestra el
+// premio que se carga en el admin para cada partido (evento.premio), si tiene
 export default function ShowdownPage({ api = showdownApi, conSponsors = false, conPremio = true }) {
     const { codigo } = useParams()
     const [evento, setEvento] = useState(null)
