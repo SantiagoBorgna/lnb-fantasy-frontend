@@ -7,6 +7,7 @@ import ShowdownCanchita from '../../components/showdown/ShowdownCanchita'
 import ShowdownSlotAccionesModal from '../../components/showdown/ShowdownSlotAccionesModal'
 import ShowdownReglasModal from '../../components/showdown/ShowdownReglasModal'
 import CamisetaSVG from '../../components/jugador/CamisetaSVG'
+import PremioRelampago from '../../components/showdown/PremioRelampago'
 
 const POSICIONES = ['Base', 'Escolta', 'Alero', 'AlaPivot', 'Pivot']
 
@@ -241,9 +242,11 @@ export default function ShowdownDraft({ api = showdownApi, conPremio = true, eve
                     <h1 className="text-3xl font-bold text-textMain text-center mb-2 tracking-tight">
                         Sexto Hombre Fantasy
                     </h1>
-                    <p className="text-textMuted text-center mb-10 text-sm">
-                        Ingresá tus datos para participar.{conPremio && ' ¡El mejor equipo de la noche tiene premio!'}
+                    <p className={`text-textMuted text-center text-sm ${evento?.premio ? 'mb-4' : 'mb-10'}`}>
+                        Ingresá tus datos para participar.{conPremio && !evento?.premio && ' ¡El mejor equipo de la noche tiene premio!'}
                     </p>
+                    {/* Premio cargado en el admin (Relámpago Selección) */}
+                    <PremioRelampago premio={evento?.premio} className="mb-8" />
 
                     <form onSubmit={handleContinuar} className="space-y-5">
                         <div>

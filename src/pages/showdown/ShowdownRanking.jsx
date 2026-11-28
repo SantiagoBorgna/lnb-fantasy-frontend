@@ -3,6 +3,7 @@ import { useEffect, useState, lazy, Suspense } from 'react'
 import ShowdownCanchita from '../../components/showdown/ShowdownCanchita'
 import ShowdownStatsModal from '../../components/showdown/ShowdownStatsModal'
 import SponsorsBanner from '../../components/ui/SponsorsBanner'
+import PremioRelampago from '../../components/showdown/PremioRelampago'
 
 // Se carga recién al tocar "Compartir": trae react-dom/server para dibujar las camisetas
 const RelampagoCompartirModal = lazy(() => import('../../components/compartir/RelampagoCompartirModal'))
@@ -114,7 +115,7 @@ export default function ShowdownRanking({ evento, ranking, miEquipo, conSponsors
                     <div className="bg-green-500/10 border border-green-500/20 text-green-500 rounded-xl px-4 py-2.5 text-center">
                         <p className="font-bold text-lg">{empateEnPrimero ? '¡Estás empatado en el primer puesto!' : '¡Ganaste!'}</p>
                         {/* Sin premio no hay nada que coordinar: queda solo el título */}
-                        {conPremio && (
+                        {(conPremio || evento.premio) && (
                             <p className="text-sm mt-0.5">
                                 {empateEnPrimero ? 'El premio se sortea entre los empatados. ' : ''}Nos vamos a comunicar con vos muy pronto.
                             </p>
@@ -159,6 +160,9 @@ export default function ShowdownRanking({ evento, ranking, miEquipo, conSponsors
                         </div>
                     </div>
                 )}
+
+                {/* Premio en juego (hasta que salga el resultado) */}
+                {evento.estado !== 'FINALIZADO' && <PremioRelampago premio={evento.premio} />}
 
                 {/* Leaderboard */}
                 <div className="bg-surface rounded-2xl border border-border overflow-hidden px-4 py-3 space-y-2">
