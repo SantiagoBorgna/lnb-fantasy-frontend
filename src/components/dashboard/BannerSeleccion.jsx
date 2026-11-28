@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Trophy } from 'lucide-react'
 import { getSeleccionActivo } from '../../api/seleccionApi'
 
 const CELESTE = '#75AADB'
@@ -69,6 +69,14 @@ export default function BannerSeleccion() {
                         <span className="mx-2 text-lg md:text-2xl align-middle" style={{ color: CELESTE }}>VS</span>
                         {evento.visitanteNombre}
                     </p>
+
+                    {/* Premio cargado en el admin para este partido (si no hay, no se muestra) */}
+                    {evento.premio && (
+                        <span className="inline-flex items-center gap-2 rounded-lg border border-[#75AADB] bg-[#75AADB]/15 px-3 py-1.5 text-white text-sm font-extrabold">
+                            <Trophy className="w-4 h-4 shrink-0" style={{ color: CELESTE }} />
+                            <span><span style={{ color: CELESTE }}>PREMIO:</span> {evento.premio}</span>
+                        </span>
+                    )}
 
                     <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1">
                         <span className="rounded-lg border border-white/35 px-2.5 py-0.5 text-white text-sm font-extrabold">

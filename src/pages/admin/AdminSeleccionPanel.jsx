@@ -25,7 +25,7 @@ const labelPosicion = (p) => POSICIONES.find(x => x.value === p)?.label ?? p
 
 const EQUIPO_VACIO = { nombre: '', sigla: '', colorPrincipal: '#75AADB', colorSecundario: '#FFFFFF', modeloCamiseta: 1 }
 const JUGADOR_VACIO = { nombreCompleto: '', numeroCamiseta: '', posicion: 'BASE', valor: '' }
-const EVENTO_VACIO = { localId: '', visitanteId: '', fechaHora: '' }
+const EVENTO_VACIO = { localId: '', visitanteId: '', fechaHora: '', premio: '' }
 
 const input = 'w-full bg-surface border border-border rounded-lg px-3 py-2 text-sm text-textMain focus:outline-none focus:border-primary'
 const boton = 'px-4 py-2 bg-primary text-bg font-bold rounded-lg text-sm hover:bg-primary/90 transition-colors disabled:opacity-50'
@@ -209,7 +209,7 @@ function SeccionEventos({ equipos, eventos, copiadoId, onCopiar, onQr, onInscrip
                 </p>
             </div>
 
-            <form onSubmit={crear} className="bg-surface border border-border rounded-xl p-4 grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+            <form onSubmit={crear} className="bg-surface border border-border rounded-xl p-4 grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
                 <CamposEvento form={form} setForm={setForm} equipos={equipos} />
                 <button type="submit" disabled={guardando} className={boton}>
                     {guardando ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Crear Relámpago'}
@@ -241,6 +241,11 @@ function SeccionEventos({ equipos, eventos, copiadoId, onCopiar, onQr, onInscrip
                                 <p className="text-xs text-textMuted mt-0.5">
                                     {new Date(e.fecha).toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short' })}
                                 </p>
+                                {e.premio && (
+                                    <p className="inline-flex items-center gap-1 text-xs font-semibold text-[#75AADB] mt-1">
+                                        <Trophy className="w-3.5 h-3.5" /> {e.premio}
+                                    </p>
+                                )}
                             </div>
                             <div className="flex flex-col items-end gap-2">
                                 <span className={`text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider ${e.estado === 'ABIERTO' ? 'bg-warning/20 text-warning' : e.estado === 'EN_CURSO' ? 'bg-primary/20 text-primary' : 'bg-white/10 text-white/50'}`}>
@@ -301,7 +306,7 @@ function SeccionEventos({ equipos, eventos, copiadoId, onCopiar, onQr, onInscrip
     )
 }
 
-const aPayload = (form) => ({ localId: Number(form.localId), visitanteId: Number(form.visitanteId), fechaHora: form.fechaHora })
+const aPayload = (form) => ({ localId: Number(form.localId), visitanteId: Number(form.visitanteId), fechaHora: form.fechaHora, premio: form.premio?.trim() || null })
 
 function CamposEvento({ form, setForm, equipos }) {
     return (
@@ -324,6 +329,11 @@ function CamposEvento({ form, setForm, equipos }) {
                 <span>Inicio (hora argentina)</span>
                 <input required type="datetime-local" value={form.fechaHora} onChange={e => setForm({ ...form, fechaHora: e.target.value })} className={input} />
             </label>
+            {/* Opcional: se muestra en el banner del inicio (y en el Relámpago) si tiene algo */}
+            <label className="text-xs text-textMuted font-semibold space-y-1">
+                <span>Premio (opcional)</span>
+                <input maxLength={120} value={form.premio ?? ''} onChange={e => setForm({ ...form, premio: e.target.value })} className={input} placeholder="1 mes de Premium gratis" />
+            </label>
         </>
     )
 }
@@ -331,7 +341,7 @@ function CamposEvento({ form, setForm, equipos }) {
 // Edición en la misma tarjeta (ej. si se posterga el partido). Con inscriptos no se pueden cambiar los equipos.
 function EdicionEvento({ evento, equipos, onCancelar, onGuardado }) {
     const showToast = useUiStore(state => state.showToast)
-    const [form, setForm] = useState({ localId: evento.localId, visitanteId: evento.visitanteId, fechaHora: evento.fecha.slice(0, 16) })
+    const [form, setForm] = useState({ localId: evento.localId, visitanteId: evento.visitanteId, fechaHora: evento.fecha.slice(0, 16), premio: evento.premio ?? '' })
     const [guardando, setGuardando] = useState(false)
 
     const guardar = async (ev) => {
@@ -351,7 +361,7 @@ function EdicionEvento({ evento, equipos, onCancelar, onGuardado }) {
     return (
         <form onSubmit={guardar} className="bg-surface border border-primary rounded-xl p-4 shadow-sm space-y-3">
             <p className="font-black text-textMain">Editar {evento.localSigla} vs {evento.visitanteSigla}</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <CamposEvento form={form} setForm={setForm} equipos={equipos} />
             </div>
             <div className="flex gap-2 justify-end">
