@@ -6,6 +6,7 @@ const sponsors = [
     { id: 'balon-al-aire', name: 'Balón al Aire', logoUrl: '/sponsors/balon-al-aire.png', url: 'https://www.instagram.com/balonalaire/' },
     { id: 'playmoves', name: 'Playmoves', logoUrl: '/sponsors/playmoves.png', url: 'https://www.instagram.com/playmoves/' },
     { id: 'veta', name: 'Veta', logoUrl: '/sponsors/veta.png', url: 'https://www.instagram.com/vetamates/' },
+    { id: 'encantos-velas-de-soja', name: 'Encantos Velas de Soja', logoUrl: '/sponsors/encantos-velas-de-soja.png', url: 'https://www.instagram.com/encantosvelasdesoja/' },
 ];
 
 const SponsorsBanner = ({ className = '' }) => {
