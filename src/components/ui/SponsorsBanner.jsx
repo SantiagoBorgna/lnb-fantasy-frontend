@@ -7,6 +7,7 @@ const sponsors = [
     { id: 'playmoves', name: 'Playmoves', logoUrl: '/sponsors/playmoves.png', url: 'https://www.instagram.com/playmoves/' },
     { id: 'veta', name: 'Veta', logoUrl: '/sponsors/veta.png', url: 'https://www.instagram.com/vetamates/' },
     { id: 'encantos-velas-de-soja', name: 'Encantos Velas de Soja', logoUrl: '/sponsors/encantos-velas-de-soja.png', url: 'https://www.instagram.com/encantosvelasdesoja/' },
+    { id: 'warlus', name: 'Warlus', logoUrl: '/sponsors/warlus.png', url: 'https://www.warlus.com.ar/' },
 ];
 
 const SponsorsBanner = ({ className = '' }) => {
