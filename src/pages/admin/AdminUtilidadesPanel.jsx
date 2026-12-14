@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getConfigLiga } from "../../api/configApi";
-import { aplicarMvpJornadaAdmin, correrCronAdmin, getDiferenciasFixtureAdmin, recalcularJornadaAdmin, sincronizarFixtureAdmin, sincronizarJugadoresAdmin } from "../../api/adminApi";
+import { actualizarPlanillaAdmin, aplicarMvpJornadaAdmin, correrCronAdmin, getDiferenciasFixtureAdmin, recalcularJornadaAdmin, sincronizarFixtureAdmin, sincronizarJugadoresAdmin } from "../../api/adminApi";
 import { getJornadas } from "../../api/jornadaApi";
 import { Play, Loader2, RefreshCw } from "lucide-react";
 import { useUiStore } from "../../store/uiStore";
@@ -53,6 +53,7 @@ const RECALCULO_KEY = "recalcular-jornada";
 const MVP_KEY = "aplicar-mvp";
 const FIXTURE_KEY = "sincronizar-fixture";
 const JUGADORES_KEY = "sincronizar-jugadores";
+const PLANILLA_KEY = "actualizar-planilla";
 
 // Las jornadas llegan como "2026-10-12T20:00:00": el día es lo que va antes de la T.
 const diaDeLaJornada = (fechaIso) => (fechaIso ? fechaIso.substring(0, 10) : "");
@@ -259,6 +260,19 @@ export default function AdminUtilidadesPanel() {
         }
     };
 
+    const handleActualizarPlanilla = async () => {
+        setEjecutando(PLANILLA_KEY);
+        try {
+            const data = await actualizarPlanillaAdmin();
+            showToast(data?.mensaje || "Planilla actualizada", "success");
+        } catch (error) {
+            console.error(error);
+            showToast(error.response?.data?.mensaje || "Error al actualizar la planilla", "error");
+        } finally {
+            setEjecutando(null);
+        }
+    };
+
     const handleRecalcularJornada = async () => {
         const jornada = jornadasCerradas.find(j => j.id.toString() === jornadaId);
         if (!jornada) return;
@@ -315,6 +329,30 @@ export default function AdminUtilidadesPanel() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <DiferenciasFixture />
+
+                <div className="bg-surface border border-border rounded-2xl p-5 flex flex-col gap-3 md:col-span-2">
+                    <div>
+                        <h3 className="font-bold text-textMain text-sm">Actualizar planilla de estadísticas</h3>
+                        <p className="text-xs text-textMuted mt-1">
+                            Rehace en la planilla de Google Sheets la hoja de la {configLiga?.ligaNombre ?? "liga"} con
+                            su última jornada finalizada: precio, valoración y pts fantasy de cada jugador, por equipo.
+                            La planilla ya se actualiza sola una vez por día cuando termina una jornada; usalo si
+                            recalculaste una jornada o la querés al momento. Tarda unos segundos.
+                        </p>
+                    </div>
+                    <button
+                        onClick={handleActualizarPlanilla}
+                        disabled={ejecutando !== null}
+                        className="mt-auto self-start flex items-center gap-2 bg-primary text-black font-bold text-sm px-4 py-2 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        {ejecutando === PLANILLA_KEY ? (
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                            <Play className="w-4 h-4" />
+                        )}
+                        Actualizar planilla
+                    </button>
+                </div>
 
                 <div className="bg-surface border border-border rounded-2xl p-5 flex flex-col gap-3 md:col-span-2">
                     <div>

@@ -116,6 +116,13 @@ export const sincronizarFixtureAdmin = async (jornadaId, urlFixture) => {
     return data;
 };
 
+// Rehace en la planilla de Google Sheets la hoja de esta liga con su última jornada finalizada.
+// Espera el resultado, que puede tardar más que el timeout general de 10 segundos.
+export const actualizarPlanillaAdmin = async () => {
+    const { data } = await api.post('/admin/utilidades/planilla/actualizar', null, { timeout: 150000 });
+    return data;
+};
+
 // Compara el fixture de la liga con los partidos cargados. Solo lee.
 export const getDiferenciasFixtureAdmin = async () => {
     const { data } = await api.get('/admin/utilidades/fixture/diferencias');
