@@ -86,9 +86,23 @@ export default function AdminQuintetosPanel() {
                     <p className="text-textMuted text-sm">{jugador.clubReal}  {formatearPosicion(jugador.posicion)}</p>
                 </div>
             </div>
-            <div className="text-right">
-                <p className="text-lg font-black text-textMain">{jugador.puntosFantasy.toFixed(1)}</p>
-                <p className="text-xs font-medium text-textMuted uppercase tracking-wider">pts</p>
+            <div className="flex items-center gap-5 text-right">
+                {jugador.precio != null && (
+                    <>
+                        <div>
+                            <p className="text-sm font-bold text-textMain">{jugador.precio.toFixed(1)} cr</p>
+                            <p className="text-xs font-medium text-textMuted uppercase tracking-wider">precio</p>
+                        </div>
+                        <div>
+                            <p className="text-sm font-bold text-emerald-400">{jugador.puntosPorPrecio.toFixed(2)}</p>
+                            <p className="text-xs font-medium text-textMuted uppercase tracking-wider">pts/cr</p>
+                        </div>
+                    </>
+                )}
+                <div>
+                    <p className="text-lg font-black text-textMain">{jugador.puntosFantasy.toFixed(1)}</p>
+                    <p className="text-xs font-medium text-textMuted uppercase tracking-wider">pts</p>
+                </div>
             </div>
         </div>
     )
@@ -200,6 +214,35 @@ export default function AdminQuintetosPanel() {
                                 <p className="text-textMuted text-center py-8">No hay datos para esta jornada</p>
                             ) : (
                                 data.quintetoIdealTeorico.map((j, i) => renderJugador(j, i))
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Quinteto Precio/Valoración */}
+                    <div className="flex flex-col gap-4 lg:col-span-2">
+                        <div className="bg-surface border border-border rounded-2xl p-6 relative overflow-hidden">
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-3xl -mr-10 -mt-10"></div>
+                            <h3 className="text-xl font-black text-textMain relative z-10">Quinteto Ideal Precio/Valoración</h3>
+                            <p className="text-textMuted mt-1 relative z-10">
+                                El jugador de cada posición que más puntos sacó por cada crédito de su precio (precio de mercado actual)
+                            </p>
+                            <div className="mt-4 flex flex-wrap gap-2 relative z-10">
+                                <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg">
+                                    <span className="text-sm font-medium text-textMuted">Puntaje:</span>
+                                    <span className="text-emerald-400 font-black">{(data.puntajeQuintetoPrecioValoracion ?? 0).toFixed(1)}</span>
+                                </div>
+                                <div className="inline-flex items-center gap-2 bg-white/5 border border-border px-3 py-1.5 rounded-lg">
+                                    <span className="text-sm font-medium text-textMuted">Costo total:</span>
+                                    <span className="text-textMain font-black">{(data.costoQuintetoPrecioValoracion ?? 0).toFixed(1)} cr</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                            {!data.quintetoPrecioValoracion?.length ? (
+                                <p className="text-textMuted text-center py-8 lg:col-span-2">No hay datos para esta jornada</p>
+                            ) : (
+                                data.quintetoPrecioValoracion.map((j, i) => renderJugador(j, i))
                             )}
                         </div>
                     </div>
