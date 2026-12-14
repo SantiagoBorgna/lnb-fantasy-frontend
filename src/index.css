@@ -77,4 +77,20 @@
   .animate-slide-up {
     animation: slide-up 0.25s ease-out;
   }
+
+  /* Carrusel de sponsors: la pista tiene la lista dos veces, así que correrla
+     la mitad de su ancho vuelve exactamente al punto de partida. */
+  @keyframes sponsors-marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-sponsors-marquee {
+    animation: sponsors-marquee linear infinite;
+  }
 }

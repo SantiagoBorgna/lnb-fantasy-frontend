@@ -88,7 +88,7 @@ export default function ShowdownRanking({ evento, ranking, miEquipo, conSponsors
         <div className="min-h-screen bg-bg dark flex flex-col items-center p-4">
             <div className="w-full max-w-md flex flex-col gap-3 pt-1 pb-8">
                 {/* Sponsors arriba de todo: al final de la página no se veían */}
-                {conSponsors && <SponsorsBanner className="!py-1" />}
+                {conSponsors && <SponsorsBanner className="!py-1" carrusel="siempre" />}
 
                 {/* Header */}
                 <div className="text-center space-y-2">
