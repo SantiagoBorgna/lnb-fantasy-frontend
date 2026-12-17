@@ -96,6 +96,18 @@ export default function DashboardPage() {
 
     const countdown = useCountdown(jornada?.fechaInicio)
 
+    // Mientras se juega una jornada, aviso de cuándo arranca la siguiente (si ya está cargada)
+    const avisoSiguiente = useMemo(() => {
+        if (jornada?.estado !== 'EN_JUEGO' || !proximaData?.fechaInicio) return null;
+        if (proximaData.numero <= jornada.numero) return null;
+        const inicio = new Date(proximaData.fechaInicio);
+        if (isNaN(inicio)) return null;
+        const semana = inicio.toLocaleDateString('es-AR', { weekday: 'long' });
+        const dia = `${semana} ${String(inicio.getDate()).padStart(2, '0')}/${String(inicio.getMonth() + 1).padStart(2, '0')}`;
+        const hora = inicio.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false });
+        return { numero: proximaData.numero, dia, hora };
+    }, [jornada, proximaData])
+
     const [rankingGlobal, miPosicion] = useMemo(() => {
         if (!rankGlobalRes) return [[], null];
         
@@ -187,6 +199,16 @@ export default function DashboardPage() {
                             </div>
                         )}
                     </div>
+
+                    {avisoSiguiente && (
+                        <div className="flex justify-center">
+                            <p className="inline-block rounded-full bg-accent/10 border border-accent/30 px-4 py-1.5 text-center text-xs md:text-sm text-textMuted">
+                                La jornada <span className="text-accent font-bold">{avisoSiguiente.numero}</span> comienza el{' '}
+                                <span className="text-textMain font-semibold">{avisoSiguiente.dia}</span> a las{' '}
+                                <span className="text-textMain font-semibold">{avisoSiguiente.hora} hs</span>
+                            </p>
+                        </div>
+                    )}
                 </div>
             ) : (
                 <div className="card text-center py-6">
