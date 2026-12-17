@@ -203,7 +203,7 @@ export default function DashboardPage() {
                     {avisoSiguiente && (
                         <div className="flex justify-center">
                             <p className="inline-block rounded-full bg-accent/10 border border-accent/30 px-4 py-1.5 text-center text-xs md:text-sm text-textMuted">
-                                La jornada <span className="text-accent font-bold">{avisoSiguiente.numero}</span> comienza el{' '}
+                                La jornada <span className="text-textMain font-bold">{avisoSiguiente.numero}</span> comienza el{' '}
                                 <span className="text-textMain font-semibold">{avisoSiguiente.dia}</span> a las{' '}
                                 <span className="text-textMain font-semibold">{avisoSiguiente.hora} hs</span>
                             </p>
