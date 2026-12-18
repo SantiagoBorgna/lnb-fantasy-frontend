@@ -8,6 +8,7 @@ const sponsors = [
     { id: 'veta', name: 'Veta', logoUrl: '/sponsors/veta.png', url: 'https://www.instagram.com/vetamates/' },
     { id: 'encantos-velas-de-soja', name: 'Encantos Velas de Soja', logoUrl: '/sponsors/encantos-velas-de-soja.png', url: 'https://www.instagram.com/encantosvelasdesoja/' },
     { id: 'warlus', name: 'Warlus', logoUrl: '/sponsors/warlus.png', url: 'https://www.warlus.com.ar/' },
+    { id: 'scouteado', name: 'Scouteado', logoUrl: '/sponsors/scouteado.png', url: 'https://scouteado.com/liga_nacional/' },
 ];
 
 // Una vuelta del carrusel tiene al menos esta cantidad de logos (repitiendo la lista si hace falta),
