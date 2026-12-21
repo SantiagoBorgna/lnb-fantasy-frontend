@@ -23,7 +23,7 @@ export default function BannerSorteoNavidad() {
             <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6 p-5 md:px-8 md:py-6">
                 <div className="flex-1 min-w-0 flex flex-col items-center md:items-start gap-3 text-center md:text-left">
                     <span
-                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-white text-[11px] md:text-xs font-black tracking-[0.15em]"
+                        className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-white text-sm md:text-base font-black tracking-[0.15em] shadow-md"
                         style={{ backgroundColor: ROJO }}
                     >
                         🎄 SORTEO NAVIDEÑO
