@@ -22,7 +22,6 @@ import DashboardDraftClasico from '../components/dashboard/DashboardDraftClasico
 import DashboardDraftH2H from '../components/dashboard/DashboardDraftH2H'
 import SponsorsBanner from '../components/ui/SponsorsBanner'
 import BannerSeleccion from '../components/dashboard/BannerSeleccion'
-import BannerSorteoNavidad from '../components/dashboard/BannerSorteoNavidad'
 
 export default function DashboardPage() {
     const usuario = useAuthStore(state => state.usuario)
@@ -168,9 +167,6 @@ export default function DashboardPage() {
                     <BotonAyuda onClick={abrir} />
                 </div>
             </div>
-
-            {/* ── Sorteo navideño de Instagram (se oculta solo el 24/12 a las 12:00) ── */}
-            <BannerSorteoNavidad />
 
             {/* ── Relámpago Selección (solo si hay uno con la inscripción abierta) ── */}
             <BannerSeleccion />
