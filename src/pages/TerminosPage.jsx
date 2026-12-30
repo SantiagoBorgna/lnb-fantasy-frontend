@@ -69,6 +69,7 @@ export default function TerminosPage() {
                             <li>En cada jornada gana el usuario con más puntos en esa jornada. Al terminar la temporada gana el usuario que encabeza la tabla general.</li>
                             <li>Si hay empate en el primer puesto, el ganador se define por sorteo entre los empatados.</li>
                             <li>Los ganadores se publican en nuestras redes sociales y se les avisa por el correo electrónico asociado a su cuenta. El ganador tiene 15 días corridos desde el aviso para responder y coordinar la entrega; si no lo hace, pierde el premio.</li>
+                            <li>Si la entrega del premio tiene costo de envío, ese costo corre por cuenta del ganador. Se lo informamos antes de coordinar la entrega.</li>
                             <li>Los premios son personales e intransferibles, y los premios en productos no se pueden cambiar por dinero.</li>
                             <li>Podemos pedir datos para verificar la identidad del ganador y descalificar a quien haya incumplido estos términos (por ejemplo, por usar más de una cuenta).</li>
                         </ul>
